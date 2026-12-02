@@ -81,12 +81,13 @@ namespace Persistence.Repositories
             await connection.OpenAsync();
 
             var sql = @"
-                INSERT INTO artist (id, name, description)
-                VALUES (@id, @name, @description)";
+                INSERT INTO artist (name, description)
+                VALUES (@name, @description)";
 
             using var cmd = new MySqlCommand(sql, connection);
 
-            cmd.Parameters.AddWithValue("@id", artist.Id);
+            //cmd.Parameters.AddWithValue("@id", artist.Id);
+            // hier kan je dan geen drop table doen. command wordt dan gelezen als letterlijk tekst
             cmd.Parameters.AddWithValue("@name", artist.Name);
             cmd.Parameters.AddWithValue("@description", artist.Description);
 
