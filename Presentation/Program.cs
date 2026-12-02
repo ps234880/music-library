@@ -1,17 +1,19 @@
-using Application.Interfaces;
-using Application.Services;
-using Persistence.Repositories;
+//using Application.Interfaces;
+//using Application.Services;
+//using Persistence.Repositories;
+using Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-builder.Services.AddScoped<ISongRepository, SongRepository>();
-builder.Services.AddScoped<SongService>();
+builder.Services.AddInfrastructure();
+//builder.Services.AddScoped<ISongRepository, SongRepository>();
+//builder.Services.AddScoped<SongService>();
 
-builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
-builder.Services.AddScoped<ArtistService>();
+//builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
+//builder.Services.AddScoped<ArtistService>();
 
 var app = builder.Build();
 

@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Application/Application.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" Id="39ed1289-d630-41da-8c95-f5797e8f5ea0" />
   <Project Path="Persistance/Persistence.csproj" />
   <Project Path="Presentation/Presentation.csproj" />
 </Solution>
