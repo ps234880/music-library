@@ -1,13 +1,13 @@
-﻿using Application.Interfaces;
-using Application.Models;
+﻿using Persistence.Models;
+using Persistence.Repositories;
 
 namespace Application.Services
 {
     public class SongService
     {
-        private readonly ISongRepository _songRepository;
+        private readonly SongRepository _songRepository;
 
-        public SongService(ISongRepository songRepository)
+        public SongService(SongRepository songRepository)
         {
             _songRepository = songRepository;
         }
@@ -31,7 +31,7 @@ namespace Application.Services
 
             if (song.ArtistId <= 0)
             {
-                throw new ArgumentException("Select an artist.", nameof(song.ArtistId));
+                throw new ArgumentException("Select an artist.");
             }
 
             if (string.IsNullOrWhiteSpace(song.Genre))

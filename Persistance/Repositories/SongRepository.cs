@@ -1,11 +1,9 @@
-﻿using Application.Interfaces;
-using Application.Models;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using MySql.Data.MySqlClient;
-
+using Persistence.Models;
 namespace Persistence.Repositories
 {
-    public class SongRepository : ISongRepository
+    public class SongRepository
     {
         private readonly string _connectionString;
 
@@ -34,7 +32,7 @@ namespace Persistence.Repositories
                 SELECT song.id, artist.name, song.title, song.genre, song.durationInSeconds, song.image, song.file
                 FROM song
                 INNER JOIN artist ON song.artist_id = artist.id
-                ORDER BY song.id";
+                ORDER BY song.id;";
 
             // SQL command aanmaken en uitvoeren
             using MySqlCommand command = new MySqlCommand(query, connection);
@@ -80,6 +78,7 @@ namespace Persistence.Repositories
 
             if (await reader.ReadAsync())
             {
+                // Elke row wordt convert naar object song object
                 Song song = new Song
                 {
                     Id = reader.GetInt32("id"),

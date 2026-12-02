@@ -1,7 +1,8 @@
-using Application.Models;
 using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Persistence.Models;
+using Persistence.Repositories;
 
 namespace Presentation.Pages.Songs
 {
@@ -9,9 +10,10 @@ namespace Presentation.Pages.Songs
     {
         private readonly SongService _songService;
 
-        public IndexModel(SongService songService)
+        public IndexModel(IConfiguration configuration)
         {
-            _songService = songService;
+            SongRepository repository = new SongRepository(configuration);
+            _songService = new SongService(repository);
         }
         //private readonly SongRepository _songRepository;
 

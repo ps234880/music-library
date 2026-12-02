@@ -7,11 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-builder.Services.AddScoped<ISongRepository, SongRepository>();
-builder.Services.AddScoped<SongService>();
+//builder.Services.AddScoped<ISongRepository, SongRepository>();
+//builder.Services.AddScoped<SongService>();
 
-builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
-builder.Services.AddScoped<ArtistService>();
+//builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
+//builder.Services.AddScoped<ArtistService>();
 
 var app = builder.Build();
 

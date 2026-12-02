@@ -1,4 +1,4 @@
-﻿using Application.Models;
+﻿using Persistence.Models;
 
 namespace Application.Interfaces
 {

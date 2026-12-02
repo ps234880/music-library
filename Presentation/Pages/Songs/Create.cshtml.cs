@@ -4,19 +4,20 @@ using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Persistence.Models;
 
 namespace Presentation.Pages.Songs
 {
     public class CreateModel : PageModel
     {
         private readonly SongService _songService;   // was SongRepository
-        private readonly ArtistService _artistService;
+        //private readonly ArtistService _artistService;
 
         // dependency injection
-        public CreateModel(SongService songService, ArtistService artistService)
+        public CreateModel(SongService songService)
         {
             _songService = songService;
-            _artistService = artistService;
+            //_artistService = artistService;
         }
 
         //private readonly SongRepository _songRepository;
@@ -41,32 +42,32 @@ namespace Presentation.Pages.Songs
 
         public void OnGet()
         {
-            LoadArtists();
+            //LoadArtists();
         }
 
-        private void LoadArtists()
-        {
-            // Get all artists from the ArtistService
-            List<Artist> artists = _artistService.GetAll();
+        //private void LoadArtists()
+        //{
+        //    // Get all artists from the ArtistService
+        //    List<Artist> artists = _artistService.GetAll();
 
-            // Create an empty list for the dropdown
-            Artists = new List<SelectListItem>();
+        //    // Create an empty list for the dropdown
+        //    Artists = new List<SelectListItem>();
 
-            foreach (Artist artist in artists)
-            {
-                // Create a dropdown item for each artist
-                SelectListItem item = new SelectListItem();
+        //    foreach (Artist artist in artists)
+        //    {
+        //        // Create a dropdown item for each artist
+        //        SelectListItem item = new SelectListItem();
 
-                // The artist ID is used as the value
-                item.Value = artist.Id.ToString();
+        //        // The artist ID is used as the value
+        //        item.Value = artist.Id.ToString();
 
-                // The artist name is displayed to the user
-                item.Text = artist.Name;
+        //        // The artist name is displayed to the user
+        //        item.Text = artist.Name;
 
-                // Add the item to the dropdown list
-                Artists.Add(item);
-            }
-        }
+        //        // Add the item to the dropdown list
+        //        Artists.Add(item);
+        //    }
+        //}
         // Todo: request model gebruiken voor formulier request DTO model
         // Todo: research overposting
         // post request. 
@@ -75,7 +76,7 @@ namespace Presentation.Pages.Songs
             // controleert of de ingevulde form geldig is
             if (!ModelState.IsValid)
             {
-                LoadArtists();
+                //LoadArtists();
                 return Page();
             }
             // async. de thread kan ondertussen ander werk uitvoeren.
