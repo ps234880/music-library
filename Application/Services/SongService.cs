@@ -1,17 +1,24 @@
-﻿using Persistence.Models;
+﻿using Persistence.Interfaces;
+using Persistence.Models;
 using Persistence.Repositories;
 
 namespace Application.Services
 {
     public class SongService
     {
-        private readonly SongRepository _songRepository;
+        private readonly ISongRepository _songRepository;
 
-        public SongService(SongRepository songRepository)
+        public SongService(ISongRepository songRepository)
         {
             _songRepository = songRepository;
         }
 
+        //private readonly SongRepository _songRepository;
+
+        //public SongService(SongRepository songRepository)
+        //{
+        //    _songRepository = songRepository;
+        //}
         public List<Song> GetAll()
         {
             return _songRepository.GetAll();

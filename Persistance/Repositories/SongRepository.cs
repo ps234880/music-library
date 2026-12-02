@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿//using Application.Interfaces;
+using Microsoft.Extensions.Configuration;
 using MySql.Data.MySqlClient;
 using Persistence.Models;
+using Persistence.Interfaces;
 namespace Persistence.Repositories
 {
-    public class SongRepository
+    public class SongRepository : ISongRepository
     {
         private readonly string _connectionString;
 

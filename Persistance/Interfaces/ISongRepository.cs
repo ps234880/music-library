@@ -1,6 +1,6 @@
 ﻿using Persistence.Models;
 
-namespace Application.Interfaces
+namespace Persistence.Interfaces
 {
     public interface ISongRepository
     {
