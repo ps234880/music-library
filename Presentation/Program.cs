@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 
 //builder.Services.AddScoped<ISongRepository, SongRepository>();
+//builder.Services.AddScoped<SongRepository>();
 //builder.Services.AddScoped<SongService>();
 
 //builder.Services.AddScoped<IArtistRepository, ArtistRepository>();

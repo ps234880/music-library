@@ -8,15 +8,15 @@ namespace Persistence.Repositories
         private readonly string _connectionString;
 
         // Constructor met de interface configuratie van databaseconnectie
-        public SongRepository(IConfiguration configuration)
-        {
-            _connectionString = configuration.GetConnectionString("DefaultConnection")!;
-        }
-
-        //public SongRepository()
+        //public SongRepository(IConfiguration configuration)
         //{
-        //    _connectionString = "Server=localhost;Database=musiclibrary;Uid=root;Pwd=password;";
+        //    _connectionString = configuration.GetConnectionString("DefaultConnection")!;
         //}
+
+        public SongRepository()
+        {
+            _connectionString = "Server=localhost;Database=musiclibrary;Uid=root;Pwd=password;";
+        }
 
         public List<Song> GetAll()
         {

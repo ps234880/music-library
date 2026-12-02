@@ -10,11 +10,22 @@ namespace Presentation.Pages.Songs
     {
         private readonly SongService _songService;
 
-        public IndexModel(IConfiguration configuration)
+        //public IndexModel(IConfiguration configuration)
+        //{
+        //    SongRepository repository = new SongRepository(configuration);
+        //    _songService = new SongService(repository);
+        //}
+        public IndexModel()
         {
-            SongRepository repository = new SongRepository(configuration);
+            SongRepository repository = new SongRepository();
             _songService = new SongService(repository);
         }
+
+        //public IndexModel(SongService songService)
+        //{
+        //    _songService = songService;
+        //}
+
         //private readonly SongRepository _songRepository;
 
         // dependancy injection. is nog niet volledig

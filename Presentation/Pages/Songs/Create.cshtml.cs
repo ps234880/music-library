@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Persistence.Models;
+using Persistence.Repositories;
 
 namespace Presentation.Pages.Songs
 {
@@ -14,12 +15,22 @@ namespace Presentation.Pages.Songs
         //private readonly ArtistService _artistService;
 
         // dependency injection
+        //public CreateModel(SongService songService)
+        //{
+        //    _songService = songService;
+        //    //_artistService = artistService;
+        //}
+
+        //public CreateModel()
+        //{
+        //    SongRepository repository = new SongRepository();
+        //    _songService = new SongService(repository);
+        //}
+
         public CreateModel(SongService songService)
         {
             _songService = songService;
-            //_artistService = artistService;
         }
-
         //private readonly SongRepository _songRepository;
 
         ////  dependancy injection
