@@ -21,16 +21,16 @@ namespace Presentation.Pages.Songs
         //    //_artistService = artistService;
         //}
 
-        //public CreateModel()
-        //{
-        //    SongRepository repository = new SongRepository();
-        //    _songService = new SongService(repository);
-        //}
-
-        public CreateModel(SongService songService)
+        public CreateModel()
         {
-            _songService = songService;
+            SongRepository repository = new SongRepository();
+            _songService = new SongService(repository);
         }
+
+        //public CreateModel(SongService songService)
+        //{
+        //    _songService = songService;
+        //}
         //private readonly SongRepository _songRepository;
 
         ////  dependancy injection

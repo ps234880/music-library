@@ -1,6 +1,7 @@
 using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Persistence.Interfaces;
 using Persistence.Models;
 using Persistence.Repositories;
 
@@ -17,7 +18,7 @@ namespace Presentation.Pages.Songs
         //}
         public IndexModel()
         {
-            SongRepository repository = new SongRepository();
+            ISongRepository repository = new SongRepository();
             _songService = new SongService(repository);
         }
 
