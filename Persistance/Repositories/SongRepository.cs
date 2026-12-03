@@ -30,11 +30,16 @@ namespace Persistence.Repositories
 
             // Todo: tabel alias
             // Stel dat je miljoenen songs hebt. Paging offset. Als het meer dan 2 paginas zijn offset gebruiken
+            //string query = @"
+            //    SELECT song.id, artist.name, song.title, song.genre, song.durationInSeconds, song.image, song.file
+            //    FROM song
+            //    INNER JOIN artist ON song.artist_id = artist.id
+            //    ORDER BY song.id";
+
             string query = @"
-                SELECT song.id, artist.name, song.title, song.genre, song.durationInSeconds, song.image, song.file
+                SELECT id, artist_id, title, genre, durationInSeconds, image, file
                 FROM song
-                INNER JOIN artist ON song.artist_id = artist.id
-                ORDER BY song.id";
+                ORDER BY id";
 
             // SQL command aanmaken en uitvoeren
             using MySqlCommand command = new MySqlCommand(query, connection);
@@ -46,8 +51,8 @@ namespace Persistence.Repositories
                 Song song = new Song
                 {
                     Id = reader.GetInt32("id"),
-                    //ArtistId = reader.GetInt32("artist_id"),
-                    ArtistName = reader.GetString("name"),
+                    ArtistId = reader.GetInt32("artist_id"),
+                    //ArtistName = reader.GetString("name"),
                     Title = reader.GetString("title"),
                     Genre = reader.GetString("genre"),
                     DurationInSeconds = reader.GetInt32("durationInSeconds"),

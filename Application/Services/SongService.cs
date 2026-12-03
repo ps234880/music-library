@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTO;
+using Application.Interfaces;
 using Application.Models;
 
 namespace Application.Services
@@ -6,15 +7,48 @@ namespace Application.Services
     public class SongService
     {
         private readonly ISongRepository _songRepository;
+        private readonly IArtistRepository _artistRepository;
 
-        public SongService(ISongRepository songRepository)
+        public SongService(ISongRepository songRepository, IArtistRepository artistRepository)
         {
             _songRepository = songRepository;
+            _artistRepository = artistRepository;
+
         }
 
-        public List<Song> GetAll()
+        public List<SongWithArtistDto> GetAll()
         {
-            return _songRepository.GetAll();
+            List<Song> songs = _songRepository.GetAll();
+            List<Artist> artists = _artistRepository.GetAll();
+
+            List<SongWithArtistDto> items = new List<SongWithArtistDto>();
+
+            foreach (Song song in songs)
+            {
+                string artistName = string.Empty;
+
+                foreach (Artist artist in artists)
+                {
+                    if (artist.Id == song.ArtistId)
+                    {
+                        artistName = artist.Name;
+                        break;
+                    }
+                }
+
+                items.Add(new SongWithArtistDto
+                {
+                    Id = song.Id,
+                    ArtistName = artistName,
+                    Title = song.Title,
+                    Genre = song.Genre,
+                    DurationInSeconds = song.DurationInSeconds,
+                    Image = song.Image,
+                    File = song.File
+                });
+            }
+
+            return items;
         }
 
         public async Task<Song?> GetByIdAsync(int id)

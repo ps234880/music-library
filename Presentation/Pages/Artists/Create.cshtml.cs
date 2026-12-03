@@ -1,4 +1,4 @@
-using Application.Models;
+using Application.DTO;
 using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -15,7 +15,7 @@ namespace Presentation.Pages.Artists
         }
 
         [BindProperty]
-        public Artist Artist { get; set; } = new Artist();
+        public CreateArtistDto Artist { get; set; } = new CreateArtistDto();
 
         public async Task<IActionResult> OnPostAsync()
         {
@@ -25,7 +25,6 @@ namespace Presentation.Pages.Artists
             }
 
             await _artistService.AddAsync(Artist);
-
             return RedirectToPage("./Index");
         }
     }

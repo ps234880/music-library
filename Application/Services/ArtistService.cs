@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTO;
+using Application.Interfaces;
 using Application.Models;
 
 namespace Application.Services
@@ -22,8 +23,24 @@ namespace Application.Services
             return await _artistRepository.GetByIdAsync(id);
         }
 
-        public async Task<int> AddAsync(Artist artist)
+        public async Task<int> AddAsync(CreateArtistDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Name))
+            {
+                throw new ArgumentException("Artist name cannot be empty.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.Description))
+            {
+                throw new ArgumentException("Description cannot be empty.");
+            }
+
+            Artist artist = new Artist
+            {
+                Name = dto.Name,
+                Description = dto.Description
+            };
+
             return await _artistRepository.AddArtistAsync(artist);
         }
 

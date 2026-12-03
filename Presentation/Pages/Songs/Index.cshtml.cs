@@ -1,3 +1,4 @@
+using Application.DTO;
 using Application.Interfaces;
 using Application.Models;
 using Application.Services;
@@ -37,7 +38,7 @@ namespace Presentation.Pages.Songs
 
         // alleen eigen class mag dingen wijzigen
 
-        public List<Song> Songs { get; private set; } = new List<Song>();
+        public List<SongWithArtistDto> Songs { get; private set; } = new List<SongWithArtistDto>();
         //public IReadOnlyList<Song> Songs { get; private set; } = new List<Song>();
         public void OnGet()
         {
