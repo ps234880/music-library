@@ -1,6 +1,4 @@
-﻿//using Application.Interfaces;
-using Microsoft.Extensions.Configuration;
-using MySql.Data.MySqlClient;
+﻿using MySql.Data.MySqlClient;
 using Persistence.Models;
 using Persistence.Interfaces;
 namespace Persistence.Repositories

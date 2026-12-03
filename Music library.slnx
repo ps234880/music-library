@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Application.Tests/Application.Tests.csproj" Id="629a5c02-1c95-4844-99ce-5cea592fef86" />
   <Project Path="Application/Application.csproj" />
   <Project Path="Persistance/Persistence.csproj" />
   <Project Path="Presentation/Presentation.csproj" />
