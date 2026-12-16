@@ -35,13 +35,13 @@ namespace Application.Services
                 throw new ArgumentException("Description cannot be empty.");
             }
 
-            Artist artist = new Artist
-            {
-                Name = dto.Name,
-                Description = dto.Description
-            };
+            //Artist artist = new Artist
+            //{
+            //    Name = dto.Name,
+            //    Description = dto.Description
+            //};
 
-            return await _artistRepository.AddArtistAsync(artist);
+            return await _artistRepository.AddArtistAsync(dto);
         }
 
         public async Task<int> UpdateAsync(Artist artist)

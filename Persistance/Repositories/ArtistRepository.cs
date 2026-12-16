@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTO;
+using Application.Interfaces;
 using Application.Models;
 using Microsoft.Extensions.Configuration;
 using MySql.Data.MySqlClient;
@@ -75,7 +76,7 @@ namespace Persistence.Repositories
             return null;
         }
 
-        public async Task<int> AddArtistAsync(Artist artist)
+        public async Task<int> AddArtistAsync(CreateArtistDto artist)
         {
             using var connection = new MySqlConnection(_connectionString);
             await connection.OpenAsync();

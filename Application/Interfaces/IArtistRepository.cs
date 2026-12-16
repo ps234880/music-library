@@ -1,4 +1,5 @@
-﻿using Application.Models;
+﻿using Application.DTO;
+using Application.Models;
 
 namespace Application.Interfaces
 {
@@ -8,7 +9,7 @@ namespace Application.Interfaces
 
         Task<Artist?> GetByIdAsync(int id);
 
-        Task<int> AddArtistAsync(Artist artist);
+        Task<int> AddArtistAsync(CreateArtistDto artist);
 
         Task<int> UpdateArtistAsync(Artist artist);
 
